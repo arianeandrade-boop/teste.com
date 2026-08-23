@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Teste Científico</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eaf2ff,#f7eaff);font-family:Arial,sans-serif;color:#303449;padding:15px}.card{width:min(94vw,570px);background:white;border-radius:25px;padding:35px;box-shadow:0 20px 60px #53608025;text-align:center}.badge{font-size:13px;background:#edf0f7;display:inline-block;padding:7px 12px;border-radius:20px}h1{font-size:32px}.answers{display:grid;gap:10px;margin-top:25px}.answers button,.main{border:1px solid #dce0eb;background:#fafbff;padding:14px;border-radius:13px;font-size:16px;cursor:pointer}.answers button:hover{background:#f0ebff}.main{background:#494e78;color:white;border:0;padding:15px 24px}.progress{height:8px;background:#eee;border-radius:10px;margin-bottom:25px;overflow:hidden}.fill{height:100%;background:#7479aa;width:0}.result{display:none}.zero{font-size:72px;font-weight:bold;margin:15px}.extra{display:none;margin-top:25px;padding:18px;border-radius:15px;background:#fff1f6;font-size:20px}.small{font-size:13px;color:#7d8193}
+</style></head>
+<body><main class="card">
+<div id="quiz"><div class="badge">PRECISÃO CIENTÍFICA: 98,7%</div><h1>Teste de Heterossexualidade da Mari</h1><p id="intro">Responda com sinceridade. O algoritmo sabe quando você mente.</p><div class="progress"><div class="fill" id="fill"></div></div><h2 id="q"></h2><div class="answers" id="answers"></div></div>
+<div class="result" id="loading"><h2>Analisando respostas...</h2><p id="loadtext">comparando dados</p><div class="progress"><div class="fill" id="loadbar"></div></div></div>
+<div class="result" id="result"><div class="badge">RESULTADO OFICIAL</div><h2>Índice de heterossexualidade:</h2><div class="zero">0%</div><p><b>Nenhum sinal de heterossexualidade foi encontrado.</b></p><p class="small">Tentamos verificar duas vezes. Não adiantou.</p><button class="main" id="more">ver diagnóstico completo</button><div class="extra" id="extra">⚠️ Informação adicional identificada:<br><b>além de gay, passiva.</b><br><br><span class="small">contestação negada.</span></div></div>
+</main>
+<script>
+const qs=[
+["Escolha uma bebida:",["Coca-Cola","Café","Água","Monster"]],
+["Uma temperatura:",["Frio","Calor","Me deixa em paz","Depende do dia"]],
+["Escolha um animal:",["Cachorro","Gato","Capivara","Lagarto"]],
+["Uma decisão importante:",["Ketchup na pizza","Sem ketchup","Eu nem como pizza","Não quero me comprometer"]],
+["Escolha uma cor sem pensar muito:",["Azul","Rosa","Verde","Preto"]],
+["Sexta à noite:",["Dormir","Sair","Jogar","Reclamar que está cansada"]],
+["Pergunta final e extremamente relevante:",["Sim","Não","Talvez","Que pergunta?"]]
+];let i=0;const q=document.getElementById("q"),ans=document.getElementById("answers"),fill=document.getElementById("fill");
+function show(){q.textContent=qs[i][0];ans.innerHTML="";qs[i][1].forEach(x=>{let b=document.createElement("button");b.textContent=x;b.onclick=next;ans.appendChild(b)});fill.style.width=(i/qs.length*100)+"%"}
+function next(){i++;if(i<qs.length)show();else analyze()}
+function analyze(){document.getElementById("quiz").style.display="none";document.getElementById("loading").style.display="block";let p=0,t=["comparando dados...","procurando sinais de heterossexualidade...","nenhum encontrado. verificando novamente...","confirmando resultado..."];let k=0;let z=setInterval(()=>{p+=25;document.getElementById("loadbar").style.width=p+"%";document.getElementById("loadtext").textContent=t[k++];if(p>=100){clearInterval(z);setTimeout(()=>{document.getElementById("loading").style.display="none";document.getElementById("result").style.display="block"},700)}},700)}
+document.getElementById("more").onclick=()=>{document.getElementById("extra").style.display="block";document.getElementById("more").style.display="none"};show();
+</script></body></html>
